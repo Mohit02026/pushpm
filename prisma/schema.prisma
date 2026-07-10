@@ -55,6 +55,7 @@ model Persona {
   blogPosts      BlogPost[]
   newsEditions   NewsEdition[]
   socialPosts    SocialPost[]
+  mediaAssets    MediaAsset[]
 
   @@index([userId])
 }
@@ -118,6 +119,21 @@ model NewsEdition {
   itemCount   Int
   durationMs  Int
   generatedAt DateTime @default(now())
+
+  @@index([personaId])
+}
+
+model MediaAsset {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  url       String
+  prompt    String?
+  source    String
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
 
   @@index([personaId])
 }

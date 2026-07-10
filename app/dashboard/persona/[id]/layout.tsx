@@ -9,6 +9,7 @@ const TABS = [
   { label: "Blogs", href: "/blogs" },
   { label: "Daily News", href: "/news" },
   { label: "Social Posts", href: "/social-posts" },
+  { label: "Media", href: "/media/gallery" },
   { label: "Settings", href: "/settings" },
 ];
 
