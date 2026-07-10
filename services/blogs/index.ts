@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getPersona } from "@/services/persona";
 import { generateBlogPost, toPersonaContext } from "@/services/content-generation";
+import { logGenerationJob } from "@/services/analytics/logJob";
 
 export async function listBlogs(userId: string, personaId: string) {
   await getPersona(userId, personaId);
@@ -14,7 +15,9 @@ export async function generateBlog(userId: string, personaId: string) {
   const persona = await getPersona(userId, personaId);
   const generated = await generateBlogPost(toPersonaContext(persona));
 
-  return prisma.blogPost.create({
+  const blog = await prisma.blogPost.create({
     data: { personaId, ...generated },
   });
+  await logGenerationJob(personaId, "blog");
+  return blog;
 }

@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getPersona } from "@/services/persona";
 import { generateSocialPost, toPersonaContext } from "@/services/content-generation";
+import { logGenerationJob } from "@/services/analytics/logJob";
 
 export const PLATFORMS = ["instagram", "twitter", "linkedin"] as const;
 
@@ -23,9 +24,11 @@ export async function generateSocialPostForPlatform(
   const persona = await getPersona(userId, personaId);
   const generated = await generateSocialPost(toPersonaContext(persona), platform);
 
-  return prisma.socialPost.create({
+  const post = await prisma.socialPost.create({
     data: { personaId, platform, ...generated },
   });
+  await logGenerationJob(personaId, "social", platform);
+  return post;
 }
 
 export async function generateAllPlatforms(userId: string, personaId: string) {

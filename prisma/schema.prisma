@@ -59,6 +59,7 @@ model Persona {
   calendarEvents CalendarEvent[]
   socialConnections SocialConnection[]
   apiKey            ApiKey?
+  generationJobs    GenerationJob[]
 
   @@index([userId])
 }
@@ -190,4 +191,17 @@ model ApiKey {
   hashedKey String   @unique
   keyPrefix String
   createdAt DateTime @default(now())
+}
+
+model GenerationJob {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  type      String
+  succeeded Boolean
+  platform  String?
+  createdAt DateTime @default(now())
+
+  @@index([personaId])
 }
