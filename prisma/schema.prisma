@@ -58,6 +58,7 @@ model Persona {
   mediaAssets    MediaAsset[]
   calendarEvents CalendarEvent[]
   socialConnections SocialConnection[]
+  apiKey            ApiKey?
 
   @@index([userId])
 }
@@ -179,4 +180,14 @@ model SocialConnection {
 
   @@unique([personaId, platform])
   @@index([personaId])
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  personaId String   @unique
+  persona   Persona  @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  hashedKey String   @unique
+  keyPrefix String
+  createdAt DateTime @default(now())
 }

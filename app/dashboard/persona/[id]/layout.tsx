@@ -12,6 +12,7 @@ const TABS = [
   { label: "Social Posts", href: "/social-posts" },
   { label: "Media", href: "/media/gallery" },
   { label: "Social Platforms", href: "/social-connections" },
+  { label: "API Keys", href: "/api-keys" },
   { label: "Settings", href: "/settings" },
 ];
 
