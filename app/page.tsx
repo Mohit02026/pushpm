@@ -1,15 +1,27 @@
+import { MarketingNav } from "@/components/marketing/MarketingNav";
+import { Hero } from "@/components/marketing/Hero";
+import { TryItDemo } from "@/components/marketing/TryItDemo";
+import { StatsBar } from "@/components/marketing/StatsBar";
+import { ProblemSolution } from "@/components/marketing/ProblemSolution";
+import { PersonaCoreSteps } from "@/components/marketing/PersonaCoreSteps";
+import { FeaturesGrid } from "@/components/marketing/FeaturesGrid";
+import { Testimonials } from "@/components/marketing/Testimonials";
+import { FinalCta } from "@/components/marketing/FinalCta";
+import { Footer } from "@/components/marketing/Footer";
+
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-      <span className="rounded-full border border-surface-border bg-surface px-4 py-1 text-sm text-text-secondary">
-        Phase 0 — scaffold
-      </span>
-      <h1 className="font-mono text-4xl font-semibold tracking-tight text-text-primary">
-        Pushpromo Clone
-      </h1>
-      <p className="max-w-md text-text-secondary">
-        Project shell is up. Marketing site, auth, and persona workspace land in later phases.
-      </p>
-    </main>
+    <div className="flex flex-1 flex-col">
+      <MarketingNav />
+      <Hero />
+      <TryItDemo />
+      <StatsBar />
+      <ProblemSolution />
+      <PersonaCoreSteps />
+      <FeaturesGrid />
+      <Testimonials />
+      <FinalCta />
+      <Footer />
+    </div>
   );
 }
