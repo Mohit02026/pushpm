@@ -13,9 +13,42 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String    @id @default(cuid())
+  email        String    @unique
   passwordHash String
   name         String
-  createdAt    DateTime @default(now())
+  createdAt    DateTime  @default(now())
+  personas     Persona[]
+}
+
+model Persona {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name        String
+  description String
+  avatarUrl   String?
+
+  contextSummary String
+  userProfile    String
+
+  keyTraits           Json
+  primaryInterests     Json
+  professionalSkills   Json
+  personalInterests    Json
+  learningAreas        Json
+  contentTopics        Json
+  contentFormats       Json
+  generationGuidelines Json
+
+  preferredTone     String
+  detailLevel       String
+  formalityLevel    String
+  contentComplexity String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

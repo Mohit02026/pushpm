@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "danger";
 };
 
 export function Button({
@@ -22,6 +22,7 @@ export function Button({
     primary: "bg-primary text-white hover:bg-primary/90",
     secondary:
       "border border-surface-border bg-surface text-text-primary hover:bg-surface-border",
+    danger: "border border-danger text-danger hover:bg-danger/10",
   };
 
   return (

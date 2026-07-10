@@ -49,3 +49,11 @@ export async function clearSession() {
   const store = await cookies();
   store.delete(SESSION_COOKIE);
 }
+
+export class UnauthorizedError extends Error {}
+
+export async function requireSession(): Promise<SessionPayload> {
+  const session = await getSession();
+  if (!session) throw new UnauthorizedError("Not authenticated");
+  return session;
+}
