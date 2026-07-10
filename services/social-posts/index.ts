@@ -5,6 +5,7 @@ import { generateSocialPost, toPersonaContext } from "@/services/content-generat
 export const PLATFORMS = ["instagram", "twitter", "linkedin"] as const;
 
 export class SocialPostNotFoundError extends Error {}
+export class PlatformNotConnectedError extends Error {}
 
 export async function listSocialPosts(userId: string, personaId: string) {
   await getPersona(userId, personaId);
@@ -39,6 +40,13 @@ export async function publishSocialPost(userId: string, personaId: string, postI
   await getPersona(userId, personaId);
   const post = await prisma.socialPost.findFirst({ where: { id: postId, personaId } });
   if (!post) throw new SocialPostNotFoundError("Post not found");
+
+  const connection = await prisma.socialConnection.findUnique({
+    where: { personaId_platform: { personaId, platform: post.platform } },
+  });
+  if (!connection) {
+    throw new PlatformNotConnectedError(`Connect ${post.platform} before posting`);
+  }
 
   return prisma.socialPost.update({
     where: { id: postId },

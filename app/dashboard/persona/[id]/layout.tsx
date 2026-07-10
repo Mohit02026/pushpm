@@ -11,6 +11,7 @@ const TABS = [
   { label: "Daily News", href: "/news" },
   { label: "Social Posts", href: "/social-posts" },
   { label: "Media", href: "/media/gallery" },
+  { label: "Social Platforms", href: "/social-connections" },
   { label: "Settings", href: "/settings" },
 ];
 

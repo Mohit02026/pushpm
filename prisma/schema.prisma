@@ -57,6 +57,7 @@ model Persona {
   socialPosts    SocialPost[]
   mediaAssets    MediaAsset[]
   calendarEvents CalendarEvent[]
+  socialConnections SocialConnection[]
 
   @@index([userId])
 }
@@ -164,5 +165,18 @@ model CalendarEvent {
   linkedContentId String?
   createdAt       DateTime @default(now())
 
+  @@index([personaId])
+}
+
+model SocialConnection {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  platform    String
+  fakeHandle  String
+  connectedAt DateTime @default(now())
+
+  @@unique([personaId, platform])
   @@index([personaId])
 }

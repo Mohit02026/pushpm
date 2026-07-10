@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getSession } from "@/services/auth/session";
 import { listSocialPosts, PLATFORMS } from "@/services/social-posts";
+import { listConnections } from "@/services/social-connections";
 import { GenerateButton } from "@/components/content/GenerateButton";
 import { PublishButton } from "@/components/content/PublishButton";
 import { StatusPill } from "@/components/ui/StatusPill";
@@ -11,7 +13,13 @@ export default async function SocialPostsPage({
 }) {
   const { id } = await params;
   const session = await getSession();
-  const posts = session ? await listSocialPosts(session.userId, id) : [];
+  const [posts, connections] = session
+    ? await Promise.all([listSocialPosts(session.userId, id), listConnections(session.userId, id)])
+    : [[], []];
+
+  const connectedPlatforms = new Set<string>(
+    connections.filter((c) => c.connected).map((c) => c.platform)
+  );
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
@@ -59,7 +67,17 @@ export default async function SocialPostsPage({
                   </span>
                 ))}
               </div>
-              {post.status === "pending" && <PublishButton personaId={id} postId={post.id} />}
+              {post.status === "pending" &&
+                (connectedPlatforms.has(post.platform) ? (
+                  <PublishButton personaId={id} postId={post.id} />
+                ) : (
+                  <Link
+                    href={`/dashboard/persona/${id}/social-connections`}
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    Connect {post.platform} to post
+                  </Link>
+                ))}
             </div>
           ))}
         </div>
