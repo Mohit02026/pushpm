@@ -6,6 +6,9 @@ import { PersonaTabs } from "@/components/persona/PersonaTabs";
 const TABS = [
   { label: "Sources", href: "/content-urls/sources" },
   { label: "Scraped Links", href: "/content-urls/scraped-links" },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Daily News", href: "/news" },
+  { label: "Social Posts", href: "/social-posts" },
   { label: "Settings", href: "/settings" },
 ];
 

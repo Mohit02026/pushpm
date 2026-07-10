@@ -52,6 +52,9 @@ model Persona {
 
   contentSources ContentSource[]
   scrapedLinks   ScrapedLink[]
+  blogPosts      BlogPost[]
+  newsEditions   NewsEdition[]
+  socialPosts    SocialPost[]
 
   @@index([userId])
 }
@@ -88,4 +91,48 @@ model ScrapedLink {
 
   @@index([personaId])
   @@index([sourceId])
+}
+
+model BlogPost {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  title        String
+  excerpt      String
+  body         String
+  tags         Json
+  readMinutes  Int
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+
+  @@index([personaId])
+}
+
+model NewsEdition {
+  id          String   @id @default(cuid())
+  personaId   String
+  persona     Persona  @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  items       Json
+  itemCount   Int
+  durationMs  Int
+  generatedAt DateTime @default(now())
+
+  @@index([personaId])
+}
+
+model SocialPost {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  platform  String
+  hook      String
+  body      String
+  hashtags  Json
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  @@index([personaId])
 }

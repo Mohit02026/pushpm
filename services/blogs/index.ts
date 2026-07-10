@@ -1,0 +1,20 @@
+import { prisma } from "@/lib/prisma";
+import { getPersona } from "@/services/persona";
+import { generateBlogPost, toPersonaContext } from "@/services/content-generation";
+
+export async function listBlogs(userId: string, personaId: string) {
+  await getPersona(userId, personaId);
+  return prisma.blogPost.findMany({
+    where: { personaId },
+    orderBy: { createdAt: "desc" },
+  });
+}
+
+export async function generateBlog(userId: string, personaId: string) {
+  const persona = await getPersona(userId, personaId);
+  const generated = await generateBlogPost(toPersonaContext(persona));
+
+  return prisma.blogPost.create({
+    data: { personaId, ...generated },
+  });
+}
