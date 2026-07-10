@@ -16,22 +16,38 @@ export function GenerateButton({
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
+    setError(null);
     setLoading(true);
-    await fetch(endpoint, {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body ?? {}),
     });
     setLoading(false);
+
+    if (!res.ok) {
+      const responseBody = await res.json().catch(() => ({ error: "Something went wrong" }));
+      setError(responseBody.error);
+      return;
+    }
+
     router.refresh();
   }
 
   return (
-    <Button loading={loading} onClick={handleClick}>
-      <Sparkles className="h-4 w-4" aria-hidden />
-      {label}
-    </Button>
+    <div className="flex flex-col gap-1">
+      <Button loading={loading} onClick={handleClick}>
+        <Sparkles className="h-4 w-4" aria-hidden />
+        {label}
+      </Button>
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { getPersona } from "@/services/persona";
 import { generateNewsEdition, toPersonaContext } from "@/services/content-generation";
 import { logGenerationJob } from "@/services/analytics/logJob";
+import { deductCredits } from "@/services/billing";
 
 export class EditionNotFoundError extends Error {}
 
@@ -24,6 +25,7 @@ export async function getEdition(userId: string, personaId: string, editionId: s
 
 export async function generateEdition(userId: string, personaId: string) {
   const persona = await getPersona(userId, personaId);
+  await deductCredits(userId, "news");
   const generated = await generateNewsEdition(toPersonaContext(persona));
 
   const edition = await prisma.newsEdition.create({

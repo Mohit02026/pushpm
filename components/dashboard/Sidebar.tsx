@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UserPlus, LayoutDashboard, LayoutGrid } from "lucide-react";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { CreditCounter } from "@/components/billing/CreditCounter";
 
 type SidebarPersona = { id: string; name: string };
 
@@ -8,16 +9,22 @@ export function Sidebar({
   personas,
   userName,
   userEmail,
+  credits,
 }: {
   personas: SidebarPersona[];
   userName: string;
   userEmail: string;
+  credits: number;
 }) {
   return (
     <aside className="flex w-64 shrink-0 flex-col gap-6 border-r border-surface-border bg-surface p-4">
-      <Link href="/dashboard" className="text-lg font-semibold text-text-primary">
-        Pushpromo Clone
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link href="/dashboard" className="text-lg font-semibold text-text-primary">
+          Pushpromo Clone
+        </Link>
+      </div>
+
+      <CreditCounter credits={credits} />
 
       <Link
         href="/dashboard/persona/new"

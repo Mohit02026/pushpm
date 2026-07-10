@@ -21,6 +21,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         personas={personas.map((p) => ({ id: p.id, name: p.name }))}
         userName={user.name}
         userEmail={user.email}
+        credits={user.credits}
       />
       <div className="flex flex-1 flex-col overflow-y-auto">{children}</div>
     </div>

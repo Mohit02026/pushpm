@@ -17,6 +17,7 @@ model User {
   email        String    @unique
   passwordHash String
   name         String
+  credits      Int       @default(1000)
   createdAt    DateTime  @default(now())
   personas     Persona[]
 }
@@ -60,6 +61,7 @@ model Persona {
   socialConnections SocialConnection[]
   apiKey            ApiKey?
   generationJobs    GenerationJob[]
+  subscription      Subscription?
 
   @@index([userId])
 }
@@ -204,4 +206,14 @@ model GenerationJob {
   createdAt DateTime @default(now())
 
   @@index([personaId])
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  personaId String   @unique
+  persona   Persona  @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  plan      String
+  status    String   @default("active")
+  createdAt DateTime @default(now())
 }

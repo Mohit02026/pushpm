@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getPersona } from "@/services/persona";
 import { generateImage, dimensionsFor, type GenerateImageInput } from "@/services/image-generation";
 import { logGenerationJob } from "@/services/analytics/logJob";
+import { deductCredits } from "@/services/billing";
 
 const ALLOWED_MIME_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
@@ -54,6 +55,7 @@ export async function generateMediaAsset(
   input: GenerateImageInput
 ) {
   await getPersona(userId, personaId);
+  await deductCredits(userId, "media");
 
   const { width, height } = dimensionsFor(input.aspectRatio, input.resolution);
   const { url } = await generateImage(personaId, input.prompt, width, height);

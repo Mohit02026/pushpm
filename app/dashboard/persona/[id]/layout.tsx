@@ -15,6 +15,7 @@ const TABS = [
   { label: "Social Platforms", href: "/social-connections" },
   { label: "API Keys", href: "/api-keys" },
   { label: "Settings", href: "/settings" },
+  { label: "Subscription", href: "/subscription" },
 ];
 
 export default async function PersonaLayout({

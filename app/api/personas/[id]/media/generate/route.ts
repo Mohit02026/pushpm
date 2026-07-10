@@ -3,6 +3,7 @@ import { requireSession, UnauthorizedError } from "@/services/auth/session";
 import { PersonaNotFoundError } from "@/services/persona";
 import { generateMediaAsset } from "@/services/media";
 import { generateImageSchema } from "@/services/image-generation";
+import { InsufficientCreditsError } from "@/services/billing";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -24,6 +25,9 @@ export async function POST(request: Request, { params }: Params) {
     }
     if (err instanceof PersonaNotFoundError) {
       return NextResponse.json({ error: "Persona not found" }, { status: 404 });
+    }
+    if (err instanceof InsufficientCreditsError) {
+      return NextResponse.json({ error: err.message }, { status: 402 });
     }
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
