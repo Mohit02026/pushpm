@@ -48,7 +48,7 @@ export default async function AllPersonasPage() {
                 </div>
               </div>
               <Link
-                href={`/dashboard/persona/${persona.id}/settings`}
+                href={`/dashboard/persona/${persona.id}`}
                 className="flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-white hover:bg-primary/90"
               >
                 Open

@@ -55,7 +55,7 @@ export function Sidebar({
           {personas.map((persona) => (
             <Link
               key={persona.id}
-              href={`/dashboard/persona/${persona.id}/settings`}
+              href={`/dashboard/persona/${persona.id}`}
               className="flex h-10 items-center gap-2 rounded-lg px-2 text-sm text-text-primary hover:bg-surface-border"
             >
               <span className="flex h-6 w-6 items-center justify-center rounded bg-primary/20 text-xs font-medium">

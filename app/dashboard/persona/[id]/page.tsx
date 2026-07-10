@@ -6,5 +6,5 @@ export default async function PersonaWorkspacePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  redirect(`/dashboard/persona/${id}/settings`);
+  redirect(`/dashboard/persona/${id}/content-urls/sources`);
 }

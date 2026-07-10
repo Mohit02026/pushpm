@@ -50,5 +50,42 @@ model Persona {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  contentSources ContentSource[]
+  scrapedLinks   ScrapedLink[]
+
   @@index([userId])
+}
+
+model ContentSource {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  url       String
+  domain    String
+  title     String
+  summary   String
+  status    String   @default("active")
+  addedAt   DateTime @default(now())
+
+  scrapedLinks ScrapedLink[]
+
+  @@index([personaId])
+}
+
+model ScrapedLink {
+  id       String        @id @default(cuid())
+  personaId String
+  persona   Persona       @relation(fields: [personaId], references: [id], onDelete: Cascade)
+  sourceId String
+  source   ContentSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  url       String
+  title     String
+  snippet   String
+  type      String
+  scrapedAt DateTime @default(now())
+
+  @@index([personaId])
+  @@index([sourceId])
 }

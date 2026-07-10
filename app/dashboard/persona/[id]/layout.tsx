@@ -1,0 +1,42 @@
+import { notFound, redirect } from "next/navigation";
+import { getSession } from "@/services/auth/session";
+import { getPersona, PersonaNotFoundError } from "@/services/persona";
+import { PersonaTabs } from "@/components/persona/PersonaTabs";
+
+const TABS = [
+  { label: "Sources", href: "/content-urls/sources" },
+  { label: "Scraped Links", href: "/content-urls/scraped-links" },
+  { label: "Settings", href: "/settings" },
+];
+
+export default async function PersonaLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ id: string }>;
+}) {
+  const session = await getSession();
+  if (!session) redirect("/login");
+
+  const { id } = await params;
+
+  let persona;
+  try {
+    persona = await getPersona(session.userId, id);
+  } catch (err) {
+    if (err instanceof PersonaNotFoundError) notFound();
+    throw err;
+  }
+
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="border-b border-surface-border px-8 pt-8">
+        <h1 className="text-2xl font-semibold text-text-primary">{persona.name}</h1>
+        <p className="mb-4 text-text-secondary">{persona.description}</p>
+        <PersonaTabs personaId={persona.id} tabs={TABS} />
+      </div>
+      {children}
+    </div>
+  );
+}

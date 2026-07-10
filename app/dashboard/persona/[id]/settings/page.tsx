@@ -45,11 +45,6 @@ export default async function PersonaSettingsPage({
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
-      <div>
-        <h1 className="text-2xl font-semibold text-text-primary">{persona.name}</h1>
-        <p className="text-text-secondary">{persona.description}</p>
-      </div>
-
       <div className="max-w-2xl">
         <PersonaForm personaId={persona.id} initialValue={initialValue} />
       </div>
