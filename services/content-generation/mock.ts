@@ -48,6 +48,12 @@ const SOCIAL_TEMPLATES: Record<string, (persona: PersonaContext, topic: string) 
       persona.keyTraits[0] ? `Being ${persona.keyTraits[0]} means we can't ignore it.` : ""
     } What's your take? 👇`,
   }),
+  facebook: (persona, topic) => ({
+    hook: `What does ${topic.toLowerCase()} mean for you?`,
+    body: `What does ${topic.toLowerCase()} mean for you? Here at ${persona.name}, we've been thinking about it a lot lately${
+      persona.keyTraits[0] ? ` — being ${persona.keyTraits[0]} shapes how we see it` : ""
+    }. Tell us what you think in the comments.`,
+  }),
   twitter: (persona, topic) => ({
     hook: `${topic} isn't optional anymore.`,
     body: `${topic} isn't optional anymore. ${persona.name} is leaning in — here's why you should too.`,

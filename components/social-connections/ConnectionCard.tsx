@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Image as ImageIcon, MessageCircle, Briefcase, Users } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ConnectAccountModal } from "@/components/social-connections/ConnectAccountModal";
@@ -23,14 +24,31 @@ export function ConnectionCard({
   personaId,
   platform,
   connected,
-  fakeHandle,
+  handle,
+  provider,
+  hasSavedGhl,
 }: {
   personaId: string;
   platform: string;
   connected: boolean;
-  fakeHandle: string | null;
+  handle: string | null;
+  provider: string | null;
+  hasSavedGhl: boolean;
 }) {
+  const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
+
+  async function handleDisconnect() {
+    setDisconnecting(true);
+    await fetch(`/api/personas/${personaId}/social-connections`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ platform }),
+    });
+    setDisconnecting(false);
+    router.refresh();
+  }
   const Icon = ICONS[platform] ?? ImageIcon;
 
   return (
@@ -51,17 +69,26 @@ export function ConnectionCard({
             </span>
           </div>
           <p className="text-sm text-text-secondary">
-            {connected ? fakeHandle : "Click connect to link your account"}
+            {connected ? handle : "Click connect to link your account"}
+            {connected && provider === "ghl" && " via GoHighLevel"}
           </p>
         </div>
       </div>
-      <Button variant={connected ? "secondary" : "primary"} onClick={() => setModalOpen(true)}>
-        {connected ? "Reconnect" : "Connect Account"}
-      </Button>
+      <div className="flex gap-2">
+        {connected && (
+          <Button variant="secondary" loading={disconnecting} onClick={handleDisconnect}>
+            Disconnect
+          </Button>
+        )}
+        <Button variant={connected ? "secondary" : "primary"} onClick={() => setModalOpen(true)}>
+          {connected ? "Reconnect" : "Connect Account"}
+        </Button>
+      </div>
       {modalOpen && (
         <ConnectAccountModal
           personaId={personaId}
           platform={platform}
+          hasSavedGhl={hasSavedGhl}
           onClose={() => setModalOpen(false)}
         />
       )}

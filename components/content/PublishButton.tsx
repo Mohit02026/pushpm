@@ -1,41 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { RepeatNotice } from "./RepeatNotice";
+import { useScheduleAction } from "./useScheduleAction";
 
-export function PublishButton({ personaId, postId }: { personaId: string; postId: string }) {
-  const router = useRouter();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handlePublish() {
-    setError(null);
-    setLoading(true);
-    const res = await fetch(`/api/personas/${personaId}/social-posts/${postId}/publish`, {
-      method: "POST",
-    });
-    setLoading(false);
-
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({ error: "Something went wrong" }));
-      setError(body.error);
-      return;
-    }
-
-    router.refresh();
-  }
+export function PublishButton({ personaId, postId, delayed }: { personaId: string; postId: string; delayed: boolean }) {
+  const action = useScheduleAction(`/api/personas/${personaId}/social-posts/${postId}/publish`);
 
   return (
     <div className="flex flex-col gap-1">
-      <Button variant="secondary" loading={loading} onClick={handlePublish}>
-        Post
+      <Button variant="secondary" loading={action.loading} onClick={() => action.run({})}>
+        {delayed ? "Post in a few minutes" : "Post now"}
       </Button>
-      {error && (
-        <p role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      <RepeatNotice
+        error={action.error}
+        canOverride={action.canOverride}
+        loading={action.loading}
+        onPostAnyway={action.postAnyway}
+      />
     </div>
   );
 }

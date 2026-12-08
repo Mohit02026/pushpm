@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import { getSession } from "@/services/auth/session";
 import { listConnections } from "@/services/social-connections";
 import { ConnectionCard } from "@/components/social-connections/ConnectionCard";
@@ -9,7 +10,7 @@ export default async function SocialConnectionsPage({
 }) {
   const { id } = await params;
   const session = await getSession();
-  const connections = session ? await listConnections(session.userId, id) : [];
+  const connections = session ? await orNotFound(listConnections(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">
