@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
+import { BadRequestError, readJsonBody } from "@/lib/request";
 import { loginSchema } from "@/services/auth/schemas";
 import { verifyCredentials, AuthError } from "@/services/auth";
 import { createSession } from "@/services/auth/session";
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  const body = await readJsonBody(request).catch((err: unknown) => {
+    if (err instanceof BadRequestError) return null;
+    throw err;
+  });
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });

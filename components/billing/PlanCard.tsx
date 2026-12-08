@@ -16,6 +16,7 @@ export function PlanCard({
   urlScrapes,
   isActive,
   isPopular,
+  canChoose,
 }: {
   personaId: string;
   plan: Plan;
@@ -26,6 +27,7 @@ export function PlanCard({
   urlScrapes: number;
   isActive: boolean;
   isPopular: boolean;
+  canChoose: boolean;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -84,10 +86,10 @@ export function PlanCard({
       <Button
         variant={isActive ? "secondary" : "primary"}
         loading={loading}
-        disabled={isActive}
+        disabled={isActive || !canChoose}
         onClick={handleChoose}
       >
-        {isActive ? "Current Plan" : `Choose ${name}`}
+        {isActive ? "Current Plan" : canChoose ? `Choose ${name}` : "Unavailable"}
       </Button>
     </div>
   );

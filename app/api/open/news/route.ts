@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { resolvePersonaFromRequest } from "@/lib/openApiAuth";
+import { parseLimit } from "@/lib/openApiLimit";
 import { openApiSuccess, openApiError } from "@/lib/openApiResponse";
 
 export async function GET(request: Request) {
@@ -8,7 +9,8 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const date = url.searchParams.get("date");
-  const limit = Number(url.searchParams.get("limit")) || 20;
+  const limit = parseLimit(url.searchParams);
+  if (limit === null) return openApiError("limit must be a positive integer", 400);
 
   let dateFilter = {};
   if (date) {

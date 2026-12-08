@@ -42,13 +42,14 @@ export async function addCredits(userId: string, amount: number) {
   return user.credits;
 }
 
+// One conditional update is both the balance check and the charge, so simultaneous requests
+// cannot each pass a check and overdraw the account.
 export async function deductCredits(userId: string, type: string) {
   const cost = CREDIT_COSTS[type] ?? 0;
-  const user = await prisma.user.findUnique({ where: { id: userId }, select: { credits: true } });
-
-  if (!user || user.credits < cost) {
-    throw new InsufficientCreditsError("Not enough credits for this action");
-  }
-
-  await prisma.user.update({ where: { id: userId }, data: { credits: { decrement: cost } } });
+  if (cost <= 0) return;
+  const { count } = await prisma.user.updateMany({
+    where: { id: userId, credits: { gte: cost } },
+    data: { credits: { decrement: cost } },
+  });
+  if (count === 0) throw new InsufficientCreditsError("Not enough credits for this action");
 }

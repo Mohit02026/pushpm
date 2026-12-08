@@ -1,3 +1,5 @@
+import { BlockedUrlError, safeFetchText } from "./safeFetch";
+
 function extractTag(html: string, pattern: RegExp): string | null {
   const match = html.match(pattern);
   return match ? match[1].trim() : null;
@@ -7,14 +9,10 @@ export async function fetchUrlMetadata(url: string) {
   const domain = new URL(url).hostname.replace(/^www\./, "");
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(url, { signal: controller.signal, redirect: "follow" });
-    clearTimeout(timeout);
+    const res = await safeFetchText(url);
+    if (res.status < 200 || res.status >= 300) throw new Error(`Fetch failed with status ${res.status}`);
 
-    if (!res.ok) throw new Error(`Fetch failed with status ${res.status}`);
-
-    const html = await res.text();
+    const html = res.body;
     const title = extractTag(html, /<title[^>]*>([^<]*)<\/title>/i) ?? domain;
     const description =
       extractTag(
@@ -28,7 +26,8 @@ export async function fetchUrlMetadata(url: string) {
       `Content source from ${domain}`;
 
     return { domain, title, summary: description };
-  } catch {
+  } catch (err) {
+    if (err instanceof BlockedUrlError) throw err;
     return {
       domain,
       title: domain,

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BadRequestError, readJsonBody } from "@/lib/request";
 import { requireSession, UnauthorizedError } from "@/services/auth/session";
 import { PersonaNotFoundError } from "@/services/persona";
 import { listEvents, createEvent } from "@/services/calendar";
@@ -21,7 +22,7 @@ export async function POST(request: Request, { params }: Params) {
   try {
     const session = await requireSession();
     const { id } = await params;
-    const body = await request.json().catch(() => null);
+    const body = await readJsonBody(request);
     const parsed = createEventSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
@@ -35,6 +36,9 @@ export async function POST(request: Request, { params }: Params) {
 }
 
 function handleError(err: unknown) {
+  if (err instanceof BadRequestError) {
+    return NextResponse.json({ error: err.message }, { status: 400 });
+  }
   if (err instanceof UnauthorizedError) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }

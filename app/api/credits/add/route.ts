@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireSession, UnauthorizedError } from "@/services/auth/session";
+import { mockBillingDisabledResponse, mockBillingEnabled } from "@/lib/mockBilling";
 import { addCredits } from "@/services/billing";
 
 const MOCK_TOPUP_AMOUNT = 100;
@@ -9,6 +10,7 @@ const MOCK_TOPUP_AMOUNT = 100;
 export async function POST() {
   try {
     const session = await requireSession();
+    if (!mockBillingEnabled()) return mockBillingDisabledResponse();
     const credits = await addCredits(session.userId, MOCK_TOPUP_AMOUNT);
     return NextResponse.json({ credits });
   } catch (err) {

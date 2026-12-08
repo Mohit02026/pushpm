@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { resolvePersonaFromRequest } from "@/lib/openApiAuth";
+import { parseLimit } from "@/lib/openApiLimit";
 import { openApiSuccess, openApiError } from "@/lib/openApiResponse";
 
 export async function GET(request: Request) {
@@ -8,7 +9,8 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const platform = url.searchParams.get("platform");
-  const limit = Number(url.searchParams.get("limit")) || 20;
+  const limit = parseLimit(url.searchParams);
+  if (limit === null) return openApiError("limit must be a positive integer", 400);
 
   const posts = await prisma.socialPost.findMany({
     where: { personaId, ...(platform ? { platform } : {}) },

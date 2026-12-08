@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BadRequestError, readJsonBody } from "@/lib/request";
 import { z } from "zod";
 import { generateSocialPost } from "@/services/content-generation";
 
@@ -11,7 +12,10 @@ const demoSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  const body = await readJsonBody(request).catch((err: unknown) => {
+    if (err instanceof BadRequestError) return null;
+    throw err;
+  });
   const parsed = demoSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
