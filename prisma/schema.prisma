@@ -9,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model User {
@@ -59,9 +59,12 @@ model Persona {
   mediaAssets    MediaAsset[]
   calendarEvents CalendarEvent[]
   socialConnections SocialConnection[]
+  ghlIntegration    GhlIntegration?
   apiKey            ApiKey?
   generationJobs    GenerationJob[]
   subscription      Subscription?
+  imageFingerprints ImageFingerprint[]
+  postingSettings   PostingSettings?
 
   @@index([userId])
 }
@@ -141,6 +144,12 @@ model MediaAsset {
   height    Int
   createdAt DateTime @default(now())
 
+  title    String?
+  altText  String?
+  keywords Json?
+  family   String?
+  brief    Json?
+
   @@index([personaId])
 }
 
@@ -156,7 +165,25 @@ model SocialPost {
   status    String   @default("pending")
   createdAt DateTime @default(now())
 
+  mediaUrl       String?
+  externalPostId String?
+  scheduledFor   DateTime?
+  publishedAt    DateTime?
+  permalink      String?
+
   @@index([personaId])
+}
+
+model GhlIntegration {
+  id        String  @id @default(cuid())
+  personaId String  @unique
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  locationId     String
+  encryptedToken String
+  ghlUserId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }
 
 model CalendarEvent {
@@ -177,9 +204,11 @@ model SocialConnection {
   personaId String
   persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
 
-  platform    String
-  fakeHandle  String
-  connectedAt DateTime @default(now())
+  platform          String
+  handle            String
+  provider          String   @default("mock")
+  externalAccountId String?
+  connectedAt       DateTime @default(now())
 
   @@unique([personaId, platform])
   @@index([personaId])
@@ -216,4 +245,53 @@ model Subscription {
   plan      String
   status    String   @default("active")
   createdAt DateTime @default(now())
+}
+
+// Everything a persona has already posted or scheduled, so the same image or caption is not used twice.
+model ImageFingerprint {
+  id        String  @id @default(cuid())
+  personaId String
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  source   String
+  hash     String
+  family   String?
+  concept  String?
+  keywords Json?
+  caption  String?
+  platform String?
+  label    String?
+  thumb    String?
+  usedAt   DateTime
+
+  createdAt DateTime @default(now())
+
+  @@index([personaId, usedAt])
+}
+
+// Per-persona posting rules. slots is a list of { day: 0-6 (0 = Sunday), time: "HH:MM", platform }.
+model PostingSettings {
+  id        String  @id @default(cuid())
+  personaId String  @unique
+  persona   Persona @relation(fields: [personaId], references: [id], onDelete: Cascade)
+
+  timezone   String @default("America/New_York")
+  slots      Json
+  brandRules String @default("")
+  imageStyle String @default("")
+
+  brandContext         String  @default("")
+  voiceExamples        String  @default("")
+  allowServiceMentions Boolean @default(false)
+  allowCallToAction    Boolean @default(false)
+  alwaysHashtags       Json    @default("[]")
+  bannedWords          String  @default("")
+  spelling             String  @default("en-US")
+  visualAnchors        String  @default("")
+  imageAvoid           String  @default("")
+  palette              Json    @default("[]")
+  sceneLibrary         String  @default("")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

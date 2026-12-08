@@ -52,3 +52,6 @@ next-env.d.ts
 !/public/uploads/.gitkeep
 /public/generated/*
 !/public/generated/.gitkeep
+
+# runtime file storage (mounted volume in production)
+/storage
