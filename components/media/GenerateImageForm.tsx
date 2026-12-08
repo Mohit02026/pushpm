@@ -45,7 +45,7 @@ export function GenerateImageForm({ personaId }: { personaId: string }) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Textarea
           label="Prompt"
@@ -87,7 +87,7 @@ export function GenerateImageForm({ personaId }: { personaId: string }) {
 
       <div className="flex min-h-64 flex-col items-center justify-center gap-2 rounded-lg border border-surface-border bg-surface p-6 text-center">
         {result ? (
-          <div className="relative aspect-video w-full">
+          <div className="relative aspect-video w-full max-w-full">
             <Image src={result} alt={prompt} fill unoptimized className="rounded-lg object-cover" />
           </div>
         ) : (

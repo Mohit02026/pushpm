@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const aspectRatioOptions = ["1:1", "16:9", "9:16", "4:3"] as const;
+export const aspectRatioOptions = ["1:1", "16:9", "9:16", "4:3", "4:5"] as const;
 export const resolutionOptions = ["1K", "2K"] as const;
 
 export const generateImageSchema = z.object({
@@ -16,6 +16,7 @@ const ASPECT_DIMENSIONS: Record<(typeof aspectRatioOptions)[number], { width: nu
   "16:9": { width: 1344, height: 756 },
   "9:16": { width: 756, height: 1344 },
   "4:3": { width: 1200, height: 900 },
+  "4:5": { width: 1024, height: 1280 },
 };
 
 export function dimensionsFor(aspectRatio: GenerateImageInput["aspectRatio"], resolution: GenerateImageInput["resolution"]) {

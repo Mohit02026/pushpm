@@ -1,3 +1,4 @@
+import { orNotFound } from "../../orNotFound";
 import Image from "next/image";
 import { getSession } from "@/services/auth/session";
 import { listMedia } from "@/services/media";
@@ -11,11 +12,11 @@ export default async function MediaGalleryPage({
 }) {
   const { id } = await params;
   const session = await getSession();
-  const assets = session ? await listMedia(session.userId, id) : [];
+  const assets = session ? await orNotFound(listMedia(session.userId, id)) : [];
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-8">
-      <div className="flex items-center justify-between">
+    <main className="flex min-w-0 flex-1 flex-col gap-6 p-4 sm:p-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-text-primary">Media Gallery</h1>
           <p className="text-text-secondary">
@@ -44,15 +45,21 @@ export default async function MediaGalleryPage({
                 )}
                 <Image
                   src={asset.url}
-                  alt={asset.prompt ?? "Uploaded media"}
+                  alt={asset.altText ?? asset.prompt ?? "Uploaded media"}
                   fill
                   unoptimized
                   className="object-cover"
                 />
               </div>
-              <p className="truncate px-2 pb-2 text-xs text-text-secondary">
-                {asset.prompt ?? "Uploaded file"}
-              </p>
+              <div className="flex flex-col gap-0.5 px-2 pb-2">
+                {asset.title && (
+                  <p className="truncate text-sm font-medium text-text-primary">{asset.title}</p>
+                )}
+                <p className="truncate text-xs text-text-secondary">
+                  {asset.family ? `Family ${asset.family} · ` : ""}
+                  {asset.prompt ?? "Uploaded file"}
+                </p>
+              </div>
             </div>
           ))}
         </div>

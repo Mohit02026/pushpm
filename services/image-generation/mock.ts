@@ -1,6 +1,5 @@
 import { randomUUID } from "crypto";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
+import { saveFile } from "@/services/storage";
 
 const GRADIENTS = [
   ["#6366F1", "#8B5CF6"],
@@ -62,11 +61,6 @@ export async function generateImageMock(
   height: number
 ) {
   const svg = buildSvg(prompt, width, height);
-  const dir = path.join(process.cwd(), "public", "generated", personaId);
-  await mkdir(dir, { recursive: true });
-
-  const filename = `${randomUUID()}.svg`;
-  await writeFile(path.join(dir, filename), svg, "utf-8");
-
-  return { url: `/generated/${personaId}/${filename}` };
+  const url = await saveFile(`generated/${personaId}`, `${randomUUID()}.svg`, Buffer.from(svg, "utf-8"));
+  return { url };
 }
