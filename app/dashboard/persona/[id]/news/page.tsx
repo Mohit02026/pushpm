@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import Link from "next/link";
 import { getSession } from "@/services/auth/session";
 import { listEditions } from "@/services/news";
@@ -6,7 +7,7 @@ import { GenerateButton } from "@/components/content/GenerateButton";
 export default async function NewsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await getSession();
-  const editions = session ? await listEditions(session.userId, id) : [];
+  const editions = session ? await orNotFound(listEditions(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

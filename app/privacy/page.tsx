@@ -8,9 +8,9 @@ export default function PrivacyPage() {
       <main className="mx-auto flex-1 max-w-2xl px-6 py-16">
         <h1 className="mb-4 text-2xl font-semibold text-text-primary">Privacy Policy</h1>
         <p className="text-text-secondary">
-          This is a demo project built as a functional clone of an existing product for
-          educational purposes. No real user data is processed beyond what is required to run
-          this local application.
+          We collect only the information needed to operate your account and personas — your
+          email, persona configuration, and generated content. We do not sell your data to
+          third parties.
         </p>
       </main>
       <Footer />

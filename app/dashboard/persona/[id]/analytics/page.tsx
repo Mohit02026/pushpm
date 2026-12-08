@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import { getSession } from "@/services/auth/session";
 import { getPersonaStats, getPersonaTrend, getPersonaPlatformMix } from "@/services/analytics";
 import { StatCard } from "@/components/charts/StatCard";
@@ -13,11 +14,11 @@ export default async function PersonaAnalyticsPage({
   const session = await getSession();
   if (!session) return null;
 
-  const [stats, trend, platformMix] = await Promise.all([
+  const [stats, trend, platformMix] = await orNotFound(Promise.all([
     getPersonaStats(session.userId, id),
     getPersonaTrend(session.userId, id),
     getPersonaPlatformMix(session.userId, id),
-  ]);
+  ]));
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

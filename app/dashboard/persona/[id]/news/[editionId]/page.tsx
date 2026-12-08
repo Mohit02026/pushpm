@@ -1,3 +1,4 @@
+import { orNotFound } from "../../orNotFound";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -17,7 +18,7 @@ export default async function NewsEditionPage({
 
   let edition;
   try {
-    edition = await getEdition(session.userId, id, editionId);
+    edition = await orNotFound(getEdition(session.userId, id, editionId));
   } catch (err) {
     if (err instanceof EditionNotFoundError) notFound();
     throw err;

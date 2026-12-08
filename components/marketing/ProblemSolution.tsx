@@ -31,7 +31,7 @@ export function ProblemSolution() {
           </div>
         </div>
         <div>
-          <h2 className="mb-6 text-2xl font-semibold text-text-primary">The Pushpromo Clone way</h2>
+          <h2 className="mb-6 text-2xl font-semibold text-text-primary">The Pushpromo way</h2>
           <div className="flex flex-col gap-4">
             {SOLUTIONS.map((item) => (
               <div key={item.title} className="flex gap-3">

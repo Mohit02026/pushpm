@@ -6,8 +6,8 @@ export function Hero() {
       <div className="hero-gradient pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-6 py-24">
         <span className="flex w-fit items-center gap-2 rounded-full border border-surface-border bg-surface px-4 py-1.5 text-sm text-text-secondary">
-          <span className="h-2 w-2 rounded-full bg-danger" aria-hidden />
-          Now available for Early Access
+          <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
+          AI content generation for your brand
         </span>
         <h1 className="max-w-2xl text-4xl font-semibold leading-tight text-text-primary sm:text-6xl">
           Stop <span className="font-normal">writing</span> content.

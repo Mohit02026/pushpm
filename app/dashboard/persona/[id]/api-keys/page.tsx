@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import { headers } from "next/headers";
 import { getSession } from "@/services/auth/session";
 import { getApiKey } from "@/services/api-keys";
@@ -7,7 +8,7 @@ import { ApiDocs } from "@/components/api-keys/ApiDocs";
 export default async function ApiKeysPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await getSession();
-  const existingKey = session ? await getApiKey(session.userId, id) : null;
+  const existingKey = session ? await orNotFound(getApiKey(session.userId, id)) : null;
 
   const headerList = await headers();
   const host = headerList.get("host") ?? "localhost:3000";

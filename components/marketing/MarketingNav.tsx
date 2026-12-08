@@ -5,7 +5,7 @@ export function MarketingNav() {
     <header className="sticky top-0 z-40 border-b border-surface-border bg-background/80 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="text-lg font-semibold text-text-primary">
-          Pushpromo Clone
+          Pushpromo
         </Link>
         <div className="hidden items-center gap-6 text-sm text-text-secondary sm:flex">
           <Link href="/pricing" className="hover:text-text-primary">

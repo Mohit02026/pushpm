@@ -1,3 +1,4 @@
+import { orNotFound } from "../../orNotFound";
 import { getSession } from "@/services/auth/session";
 import { listSources } from "@/services/content-urls";
 import { AddSourceForm } from "@/components/content-urls/AddSourceForm";
@@ -10,7 +11,7 @@ export default async function ContentUrlSourcesPage({
 }) {
   const { id } = await params;
   const session = await getSession();
-  const sources = session ? await listSources(session.userId, id) : [];
+  const sources = session ? await orNotFound(listSources(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

@@ -48,7 +48,7 @@ export function TagInput({ label, name, value, onChange, helperText }: TagInputP
               type="button"
               onClick={() => onChange(value.filter((t) => t !== tag))}
               aria-label={`Remove ${tag}`}
-              className="cursor-pointer rounded p-0.5 text-text-secondary hover:text-danger"
+              className="-my-1.5 -mr-1.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded text-text-secondary hover:text-danger"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -61,7 +61,7 @@ export function TagInput({ label, name, value, onChange, helperText }: TagInputP
           onKeyDown={handleKeyDown}
           onBlur={addTag}
           placeholder="Type and press Enter"
-          className="min-w-[120px] flex-1 bg-transparent text-sm text-text-primary outline-none placeholder:text-text-secondary"
+          className="h-8 min-w-[120px] flex-1 bg-transparent text-sm text-text-primary outline-none placeholder:text-text-secondary"
         />
       </div>
       {helperText && <p className="text-sm text-text-secondary">{helperText}</p>}

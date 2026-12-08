@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import { getSession } from "@/services/auth/session";
 import { listBlogs } from "@/services/blogs";
 import { GenerateButton } from "@/components/content/GenerateButton";
@@ -6,7 +7,7 @@ import { StatusPill } from "@/components/ui/StatusPill";
 export default async function BlogsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await getSession();
-  const blogs = session ? await listBlogs(session.userId, id) : [];
+  const blogs = session ? await orNotFound(listBlogs(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

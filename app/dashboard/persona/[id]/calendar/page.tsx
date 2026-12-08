@@ -1,3 +1,4 @@
+import { orNotFound } from "../orNotFound";
 import { getSession } from "@/services/auth/session";
 import { listEvents } from "@/services/calendar";
 import { CalendarGrid } from "@/components/calendar/CalendarGrid";
@@ -5,7 +6,7 @@ import { CalendarGrid } from "@/components/calendar/CalendarGrid";
 export default async function CalendarPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const session = await getSession();
-  const events = session ? await listEvents(session.userId, id) : [];
+  const events = session ? await orNotFound(listEvents(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

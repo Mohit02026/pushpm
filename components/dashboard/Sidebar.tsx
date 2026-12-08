@@ -5,24 +5,32 @@ import { CreditCounter } from "@/components/billing/CreditCounter";
 
 type SidebarPersona = { id: string; name: string };
 
-export function Sidebar({
-  personas,
-  userName,
-  userEmail,
-  credits,
-}: {
+export type SidebarProps = {
   personas: SidebarPersona[];
   userName: string;
   userEmail: string;
   credits: number;
-}) {
+};
+
+export function Sidebar(props: SidebarProps) {
   return (
-    <aside className="flex w-64 shrink-0 flex-col gap-6 border-r border-surface-border bg-surface p-4">
-      <div className="flex items-center justify-between">
-        <Link href="/dashboard" className="text-lg font-semibold text-text-primary">
-          Pushpromo Clone
-        </Link>
-      </div>
+    <aside className="hidden w-64 shrink-0 self-start border-r border-surface-border bg-surface lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto">
+      <SidebarContent {...props} />
+    </aside>
+  );
+}
+
+// Shared by the fixed desktop sidebar and the phone drawer.
+export function SidebarContent({ personas, userName, userEmail, credits, compact = false }: SidebarProps & { compact?: boolean }) {
+  return (
+    <div className={`flex w-full flex-1 flex-col p-4 ${compact ? "gap-4 pt-0" : "gap-6"}`}>
+      {!compact && (
+        <div className="flex items-center justify-between">
+          <Link href="/dashboard" className="flex h-11 items-center text-lg font-semibold text-text-primary">
+            Pushpromo
+          </Link>
+        </div>
+      )}
 
       <CreditCounter credits={credits} />
 
@@ -81,6 +89,6 @@ export function Sidebar({
         </div>
         <LogoutButton />
       </div>
-    </aside>
+    </div>
   );
 }

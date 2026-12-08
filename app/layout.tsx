@@ -4,7 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pushpromo Clone",
+  title: "Pushpromo",
   description: "AI content generation platform",
 };
 

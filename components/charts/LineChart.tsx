@@ -64,7 +64,7 @@ export function LineChart({
         <p className="py-8 text-center text-sm text-text-secondary">No data yet</p>
       )}
 
-      <table className="sr-only">
+      <div className="sr-only"><table>
         <caption>{title}</caption>
         <thead>
           <tr>
@@ -86,7 +86,7 @@ export function LineChart({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 }

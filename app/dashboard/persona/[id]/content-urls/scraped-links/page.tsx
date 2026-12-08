@@ -1,3 +1,4 @@
+import { orNotFound } from "../../orNotFound";
 import Link from "next/link";
 import { Globe } from "lucide-react";
 import { getSession } from "@/services/auth/session";
@@ -10,7 +11,7 @@ export default async function ScrapedLinksPage({
 }) {
   const { id } = await params;
   const session = await getSession();
-  const links = session ? await listScrapedLinks(session.userId, id) : [];
+  const links = session ? await orNotFound(listScrapedLinks(session.userId, id)) : [];
 
   return (
     <main className="flex flex-1 flex-col gap-6 p-8">

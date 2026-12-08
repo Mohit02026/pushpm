@@ -12,6 +12,8 @@ const TABS = [
   { label: "Daily News", href: "/news" },
   { label: "Social Posts", href: "/social-posts" },
   { label: "Media", href: "/media/gallery" },
+  { label: "Used media", href: "/used-media" },
+  { label: "Posting", href: "/posting" },
   { label: "Social Platforms", href: "/social-connections" },
   { label: "API Keys", href: "/api-keys" },
   { label: "Settings", href: "/settings" },
@@ -40,7 +42,7 @@ export default async function PersonaLayout({
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="border-b border-surface-border px-8 pt-8">
+      <div className="border-b border-surface-border px-4 pt-6 sm:px-8 sm:pt-8">
         <h1 className="text-2xl font-semibold text-text-primary">{persona.name}</h1>
         <p className="mb-4 text-text-secondary">{persona.description}</p>
         <PersonaTabs personaId={persona.id} tabs={TABS} />
